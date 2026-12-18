@@ -2,7 +2,6 @@ package servermenu;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import wit.imports.pumpkin.plugin.Forms;
@@ -46,7 +45,7 @@ public final class MenuForms {
     }
 
     private static Forms.Form toForm(Menu menu) {
-        List<Forms.SimpleFormButton> buttons = new ArrayList<>();
+        ArrayList<Forms.SimpleFormButton> buttons = new ArrayList<>();
         for (Menu.Entry entry : menu.entries) {
             Optional<Forms.FormImage> image = entry.iconUrl == null
                 ? Optional.empty()
