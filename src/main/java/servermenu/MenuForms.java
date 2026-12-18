@@ -17,13 +17,13 @@ public final class MenuForms {
         if (bedrock.isEmpty()) {
             return false;
         }
-        pending.put(player.getName(), menu);
-        bedrock.get().sendForm(toForm(menu));
+        int formId = bedrock.get().openForm(toForm(menu));
+        pending.put(key(player, formId), menu);
         return true;
     }
 
-    public void handleResponse(Player.Player_ player, String payload) {
-        Menu menu = pending.remove(player.getName());
+    public void handleResponse(Player.Player_ player, int formId, String payload) {
+        Menu menu = pending.remove(key(player, formId));
         if (menu == null || payload == null) {
             return;
         }
@@ -38,6 +38,10 @@ public final class MenuForms {
             return;
         }
         menu.entries.get(index).onSelect.accept(player);
+    }
+
+    private static String key(Player.Player_ player, int formId) {
+        return player.getName() + ":" + formId;
     }
 
     private static Optional<Player.BedrockPlayer> bedrockOf(Player.Player_ player) {

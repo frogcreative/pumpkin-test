@@ -29,16 +29,14 @@ jobs:
         run: gradle build --stacktrace
 
       - name: Dump generated API
-        if: failure()
+        if: always()
         run: |
           JAR=$(find ~/.gradle . -name 'pumpkin-api-java-0*.jar' ! -name '*sources*' 2>/dev/null | head -1)
           echo "jar: $JAR"
-          for c in 'wit.imports.pumpkin.plugin.Player$BedrockPlayer' 'wit.imports.pumpkin.plugin.Player$Player_' 'wit.imports.pumpkin.plugin.Forms'; do
+          for c in 'wit.imports.pumpkin.plugin.Event$BedrockFormResponseEvent' 'wit.imports.pumpkin.plugin.Event$Event_' 'wit.imports.pumpkin.plugin.Event$EventType' 'wit.imports.pumpkin.plugin.Event$EventPriority' 'wit.imports.pumpkin.plugin.Context$Context_' 'org.pumpkinmc.api.PumpkinPlugin'; do
             echo "=== $c"
             javap -public -cp "$JAR" "$c" || true
           done
-          echo "=== form/event classes"
-          unzip -l "$JAR" | grep -i -E 'form|event' | head -60 || true
 
       - uses: actions/upload-artifact@v4
         with:

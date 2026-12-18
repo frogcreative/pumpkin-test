@@ -70,8 +70,8 @@ public class ServerMenuPlugin extends PumpkinPlugin {
     }
 
     // Entry point for the BedrockFormResponseEvent handler.
-    public void onFormResponse(Player.Player_ player, String payload) {
-        forms.handleResponse(player, payload);
+    public void onFormResponse(Player.Player_ player, int formId, String payload) {
+        forms.handleResponse(player, formId, payload);
     }
 
     private Menu mainMenu() {
