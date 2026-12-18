@@ -5,6 +5,9 @@ plugins {
 
 repositories {
     mavenCentral()
+    maven("https://teavm.org/maven/repository/") {
+        content { includeGroupByRegex("org\\.teavm.*") }
+    }
 }
 
 tasks.withType<JavaCompile>().configureEach {
